@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>Reine des Glaces - La Porte</title>
+<link rel="stylesheet" href="style.css">
+<style>
+/* Snowflake animation */
+.snowflake {
+  position: fixed;
+  top: -10px;
+  animation-name: fall;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+  color: white;
+  pointer-events: none;
+  z-index: 1;
+}
+
+@keyframes fall {
+  0% { transform: translateY(0); opacity: 1; }
+  100% { transform: translateY(100vh); opacity: 0.3; }
+}
+
+/* Overlay styling */
+.overlay {
+  position: relative;
+  z-index: 2;
+  background: rgba(0,0,0,0.5);
+  padding: 50px;
+  border-radius: 20px;
+  text-align: center;
+  margin-top: 20vh;
+  color: white;
+  font-family: 'Cinzel', serif;
+}
+
+input {
+  padding: 10px;
+  border-radius: 5px;
+  border: none;
+  font-size: 1em;
+}
+
+button {
+  padding: 10px 20px;
+  border-radius: 10px;
+  border: none;
+  background: #b3e5fc;
+  color: #2256a5;
+  cursor: pointer;
+  font-size: 1.1em;
+  margin-left: 10px;
+}
+
+button:hover {
+  transform: scale(1.05);
+  transition: transform 0.2s;
+}
+</style>
+</head>
+<body style="background-image: url('download.jpg'); background-size: cover; background-position: center;">
+
+<!-- Background Music -->
+<audio id="bgMusic" loop>
+  <source src="https://cdn.pixabay.com/download/audio/2023/08/29/audio_7b57bf8a25.mp3?filename=fairy-tale-164242.mp3" type="audio/mpeg">
+</audio>
+
+<div class="overlay">
+  <h1>🚪 Porte Gelée</h1>
+  <p class="mystic">La porte glacée murmure une énigme...</p>
+  <p><i>« Je ne suis pas le feu, pourtant je brûle. Je fonds mais ne gèle jamais. Qui suis-je ? »</i></p>
+  <input id="answer" placeholder="Votre réponse..." />
+  <button onclick="verifier()">Déverrouiller</button>
+  <p id="message"></p>
+</div>
+
+<script>
+/* Start music on first click to allow autoplay with sound */
+document.addEventListener('click', () => {
+  const music = document.getElementById('bgMusic');
+  music.play().catch(err => console.log('Autoplay blocked, waiting for interaction.'));
+}, { once: true });
+
+/* Verification of answer */
+function verifier() {
+  const reponse = document.getElementById('answer').value.toLowerCase().trim();
+  if (reponse === "le soleil" || reponse === "soleil") {
+    window.location.href = "page2.html";
+  } else {
+    document.getElementById('message').textContent = "❌ La porte reste fermée...";
+  }
+}
+
+/* Snowflakes */
+for (let i = 0; i < 25; i++) {
+  const flocon = document.createElement('div');
+  flocon.classList.add('snowflake');
+  flocon.textContent = '❄';
+  flocon.style.left = Math.random() * 100 + 'vw';
+  flocon.style.animationDuration = (4 + Math.random() * 6) + 's';
+  flocon.style.fontSize = (10 + Math.random() * 20) + 'px';
+  flocon.style.animationDelay = Math.random() * 5 + 's';
+  document.body.appendChild(flocon);
+}
+
+/* Secret code */
+let secret = "";
+document.addEventListener('keydown', e => {
+  secret += e.key.toUpperCase();
+  if (secret.includes("REINEDESGLACES")) {
+    alert("✨ Code secret activé ! Vous avez trouvé le portail caché ! ✨");
+    window.location.href = "page6.html";
+  }
+  if (secret.length > 13) secret = secret.slice(-13);
+});
+</script>
+</body>
+</html>
