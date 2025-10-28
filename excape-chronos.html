@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Ice Queen Escape - Door</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body style="background-image: url('images/castle.jpg');">
+<div class="overlay">
+<h1>🚪 Frozen Door</h1>
+<p class="mystic">The icy door whispers a riddle...</p>
+<p><i>“I’m not fire, yet I burn. I melt but never freeze. Who am I?”</i></p>
+<input id="answer" placeholder="Your answer..." />
+<button onclick="check()">Unlock</button>
+<p id="message"></p>
+</div>
+
+<script>
+function check() {
+  const ans = document.getElementById('answer').value.toLowerCase().trim();
+  if(ans === "the sun" || ans === "sun") {
+    window.location.href = "page2.html";
+  } else {
+    document.getElementById('message').textContent = "❌ The door stays closed...";
+  }
+}
+
+/* Snowflakes */
+for (let i = 0; i < 25; i++) {
+  const snow = document.createElement('div');
+  snow.classList.add('snowflake');
+  snow.textContent = '❄';
+  snow.style.left = Math.random() * 100 + 'vw';
+  snow.style.animationDuration = (4 + Math.random() * 6) + 's';
+  snow.style.fontSize = (10 + Math.random() * 20) + 'px';
+  document.body.appendChild(snow);
+}
+
+/* Secret code */
+let secret = "";
+document.addEventListener('keydown', e => {
+  secret += e.key.toUpperCase();
+  if(secret.includes("ICEQUEEN")) {
+    alert("✨ Secret Code Activated! You found the hidden portal! ✨");
+    window.location.href = "page6.html";
+  }
+  if(secret.length > 8) secret = secret.slice(-8);
+});
+</script>
+</body>
+</html>
+
