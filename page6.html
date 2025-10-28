@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>La Reine de Glace</title>
+<link rel="stylesheet" href="style.css">
+<style>
+body {
+  margin: 0;
+  overflow: hidden;
+  color: white;
+  text-align: center;
+  font-family: 'Cinzel', serif;
+}
+
+.overlay {
+  position: relative;
+  z-index: 2;
+  background: rgba(0, 0, 0, 0.5);
+  padding: 50px;
+  border-radius: 20px;
+  display: inline-block;
+  margin-top: 20vh;
+}
+
+button {
+  padding: 10px 20px;
+  border: none;
+  border-radius: 10px;
+  background: #b3e5fc;
+  color: #0d47a1;
+  font-size: 1.2em;
+  cursor: pointer;
+  transition: transform 0.3s;
+}
+button:hover {
+  transform: scale(1.1);
+}
+
+.snowflake {
+  position: fixed;
+  top: -10px;
+  animation-name: fall;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+  color: white;
+  pointer-events: none;
+}
+
+@keyframes fall {
+  0% { transform: translateY(0); opacity: 1; }
+  100% { transform: translateY(100vh); opacity: 0.3; }
+}
+
+.video-background {
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+.video-background iframe {
+  width: 100vw;
+  height: 56.25vw;
+  min-height: 100vh;
+  min-width: 177.77vh;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  filter: brightness(0.7);
+}
+
+@media (max-width: 600px) {
+  .overlay {
+    padding: 20px;
+    margin-top: 10vh;
+  }
+}
+
+#startButton {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 3;
+  padding: 20px 40px;
+  font-size: 1.5em;
+  border-radius: 15px;
+  background: #b3e5fc;
+  color: #0d47a1;
+  cursor: pointer;
+}
+#startButton:hover {
+  transform: translate(-50%, -50%) scale(1.1);
+}
+</style>
+</head>
+
+<body>
+
+<!-- FOND VIDÉO -->
+<div class="video-background">
+  <iframe 
+      id="bgVideo"
+      src="https://www.youtube.com/embed/vzgInDxzyGU?controls=0&rel=0&modestbranding=1&loop=1&playlist=vzgInDxzyGU&enablejsapi=1"
+      frameborder="0"
+      allow="autoplay; fullscreen"
+      allowfullscreen>
+  </iframe>
+</div>
+
+<!-- MUSIQUE DE FOND -->
+<audio id="bgMusic" loop>
+  <source src="https://cdn.pixabay.com/download/audio/2023/08/29/audio_7b57bf8a25.mp3?filename=fairy-tale-164242.mp3" type="audio/mpeg">
+</audio>
+
+<!-- START BUTTON -->
+<div id="startButton">▶️ Commencer l’expérience</div>
+
+<!-- CONTENU PRINCIPAL -->
+<div class="overlay" style="display:none;">
+  <h1>👑 La Reine de Glace Libérée</h1>
+  <p class="mystic">« Vous avez résolu les six épreuves. Le givre fond… Vous êtes libre. »</p>
+  <a href="page 1.html"><button>🏁 Rejouer</button></a>
+</div>
+
+<script src="https://www.youtube.com/iframe_api"></script>
+<script>
+let player;
+function onYouTubeIframeAPIReady() {
+  player = new YT.Player('bgVideo', {});
+}
+
+/* Snow animation */
+for (let i = 0; i < 25; i++) {
+  const snow = document.createElement('div');
+  snow.classList.add('snowflake');
+  snow.textContent = '❄';
+  snow.style.left = Math.random() * 100 + 'vw';
+  snow.style.animationDuration = (4 + Math.random() * 6) + 's';
+  snow.style.fontSize = (10 + Math.random() * 20) + 'px';
+  snow.style.animationDelay = Math.random() * 5 + 's';
+  document.body.appendChild(snow);
+}
+
+/* Secret code */
+let secret = "";
+document.addEventListener('keydown', e => {
+  secret += e.key.toUpperCase();
+  if (secret.includes("REINEDEGLACE")) {
+    alert("✨ Code secret activé ! Vous êtes déjà auprès de la Reine ! ✨");
+  }
+  if (secret.length > 12) secret = secret.slice(-12);
+});
+
+/* Start experience button */
+document.getElementById('startButton').addEventListener('click', () => {
+  document.getElementById('bgMusic').play();
+  if(player) player.playVideo();
+  document.getElementById('startButton').style.display = 'none';
+  document.querySelector('.overlay').style.display = 'inline-block';
+});
+</script>
+</body>
+</html>
